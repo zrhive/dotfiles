@@ -7,7 +7,7 @@ return {
 
     lint.linters_by_ft = {
       lua = { "luacheck" },
-      nix = { "nix", "deadnix", "statix" },
+      -- nix = { "nix", "deadnix", "statix" },
       c = { "clangtidy" },
     }
 
@@ -21,8 +21,11 @@ return {
       end,
     })
 
-    vim.keymap.set("n", "<leader>l", function()
-      lint.try_lint()
-    end, { desc = "Trigger linting for current file" })
+    vim.keymap.set(
+      "n",
+      "<leader>l",
+      function() lint.try_lint() end,
+      { desc = "Trigger linting for current file" }
+    )
   end,
 }
