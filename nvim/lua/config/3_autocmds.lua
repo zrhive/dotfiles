@@ -28,12 +28,15 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
-----------------------------------------
--- Format on save
-----------------------------------------
-vim.api.nvim_create_autocmd("BufWritePre", {
+local augroup = vim.api.nvim_create_augroup("most_basic_build_system", { clear = false })
+vim.api.nvim_create_autocmd("PackChanged", {
+  group = augroup,
   pattern = "*",
-  callback = function(args)
-    require("conform").format({ bufnr = args.buf })
+  callback = function(e)
+    local p = e.data
+    local run_task = (p.spec.data or {}).run
+    if p.kind ~= "delete" and type(run_task) == "function" then
+      pcall(run_task, p)
+    end
   end,
 })

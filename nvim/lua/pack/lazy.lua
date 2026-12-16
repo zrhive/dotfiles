@@ -28,7 +28,7 @@ require("lazy").setup({
   spec = {
     -- import the plugins
     { import = "plugins" },
-    { import = "plugins/mini" },
+    -- { import = "plugins/mini" },
   },
 
   -- automatically check for plugin updates

@@ -27,6 +27,11 @@ function M.setup()
 			},
 		},
 	})
+
+	vim.keymap.set("n", "<leader>dd", function()
+		vim.diagnostic.setqflist()
+		vim.cmd("copen")
+	end, { silent = true })
 end
 
 return M

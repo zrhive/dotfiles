@@ -1,5 +1,9 @@
--- vim.g.mapleader = " "
 local set = vim.keymap.set
+
+set("n", "<leader>w", "<cmd>write<cr>")
+set("n", "<leader>q", "<cmd>quit<cr>")
+set("n", "<leader>!", "<cmd>quit!<cr>")
+set("n", "<Esc>", "<cmd>nohlsearch<cr>")
 
 ----------------------------------------
 -- Center screen when jumping

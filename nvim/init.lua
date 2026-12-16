@@ -1,17 +1,26 @@
-require("config")
+if vim.loader then
+	vim.loader.enable()
+end
+-- ============================== --
 
-local servers = {
-    "lua_ls",
-    "nixd",
-    "clangd",
-    "bashls",
-    "yamlls",
-    "taplo",
-    "tombi",
+_G.lang_config = {
+	lua = {
+		server = "lua_ls",
+		formatter = "stylua",
+	},
+	nix = {
+		server = "nixd",
+		formatter = { "nixfmt", "alejandra" },
+	},
+	-- "clangd",
+	-- "bashls",
+	-- "yamlls",
+	-- "taplo",
+	-- "tombi",
+	-- -- "eslint",
+	-- "arduino_language_server",
+	-- "asm_lsp",
 }
 
--- enable servers
-vim.lsp.enable(servers)
-
--- catppuccin theme
-vim.cmd.colorscheme "catppuccin-nvim"
+-- ============================== --
+require("config")

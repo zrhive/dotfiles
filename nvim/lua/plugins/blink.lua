@@ -9,18 +9,51 @@ return {
     keymap = {
       preset = "default",
 
-      ['<C-j>'] = { 'select_next', 'fallback' },
-      ['<C-k>'] = { 'select_prev', 'fallback' },
+      ["<C-j>"] = { "select_next", "fallback" },
+      ["<C-k>"] = { "select_prev", "fallback" },
+      -- -- ["<C-y>"] = {
+      -- --   function(cmp)
+      -- --     return cmp.show_and_insert_or_accept_single({ force = true })
+      -- --   end,
+      -- --   "fallback",
+      -- -- },
+      ["<C-l>"] = { "select_and_accept", "fallback" },
+      ["<C-h>"] = { "show_signature", "hide_signature", "fallback" },
     },
 
     appearance = {
       nerd_font_variant = "mono",
     },
 
-    completion = { documentation = { auto_show = false } },
+    completion = {
+      menu = { border = "single" },
+      documentation = {
+        auto_show = false,
+        window = { border = "single" },
+      },
+      trigger = {
+        show_on_blocked_trigger_characters = {},
+      },
+    },
+
+    signature = {
+      enabled = true,
+      window = { border = "single" },
+    },
 
     sources = {
       default = { "lsp", "path", "snippets", "buffer" },
+      providers = {
+        lsp = {
+          override = {
+            get_trigger_characters = function(self)
+              local trigger_characters = self:get_trigger_characters()
+              vim.list_extend(trigger_characters, { "\n", "\t", " " })
+              return trigger_characters
+            end,
+          },
+        },
+      },
     },
 
     fuzzy = { implementation = "prefer_rust" },

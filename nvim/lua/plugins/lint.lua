@@ -9,6 +9,7 @@ return {
       lua = { "luacheck" },
       -- nix = { "nix", "deadnix", "statix" },
       c = { "clangtidy" },
+      asm = { "compiler" },
     }
 
     -- lint.try_lint("*", { ignore_errors = true })

@@ -1,29 +1,30 @@
-local root_markers1 = {
-  ".emmyrc.json",
-  ".luarc.json",
-  ".luarc.jsonc",
-}
-local root_markers2 = {
-  ".luacheckrc",
-  ".stylua.toml",
-  "stylua.toml",
-  "selene.toml",
-  "selene.yml",
-}
-
----@type vim.lsp.Config
 return {
-  cmd = { "lua-language-server" },
-  filetypes = { "lua" },
-  root_markers = vim.fn.has("nvim-0.11.3") == 1 and { root_markers1, root_markers2, { ".git" } }
-    or vim.list_extend(vim.list_extend(root_markers1, root_markers2), { ".git" }),
-  settings = {
-    Lua = {
-      codeLens = { enable = true },
-      hint = { enable = true, semicolon = "Disable" },
-      runtime = { version = "LuaJIT", path = vim.split(package.path, ";") },
-      workspace = { library = vim.api.nvim_get_runtime_file("", true) },
-      diagnostics = { globals = { "vim" } },
-    },
-  },
+	settings = {
+		Lua = {
+			runtime = { version = "LuaJIT", path = vim.split(package.path, ";") },
+
+			workspace = {
+				library = {
+					vim.env.VIMRUNTIME,
+
+					-- vim.api.nvim_get_runtime_file("", true),
+
+					-- -- For LSP Settings Type Annotations:
+					-- https://github.com/neovim/nvim-lspconfig#lsp-settings-type-annotations
+					-- vim.api.nvim_get_runtime_file("lua/lspconfig", false),
+				},
+
+				-- library = vim.tbl_filter(function(d)
+				--   return not d:match(vim.fn.stdpath("config") .. "/?a?f?t?e?r?")
+				-- end, vim.api.nvim_get_runtime_file("", true)),
+
+				checkThirdParty = false,
+			},
+
+			-- Get the language server to recognize the `vim` global
+			diagnostics = { globals = { "vim", "require" } },
+			-- Do not send telemetry data containing a randomized but unique identifier
+			telemetry = { enable = false },
+		},
+	},
 }

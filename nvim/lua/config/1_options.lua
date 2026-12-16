@@ -1,5 +1,5 @@
 local opt = vim.opt
-local indent = 4
+local indent = 2
 
 ----------------------------------------
 -- tab and indentation
@@ -17,7 +17,7 @@ opt.autoindent = true
 opt.ignorecase = true
 opt.smartcase = true
 opt.incsearch = true
--- opt.hlsearch = false
+opt.hlsearch = true
 
 ----------------------------------------
 -- appearance settings
@@ -27,6 +27,7 @@ opt.relativenumber = true
 opt.cursorline = true
 opt.termguicolors = true
 opt.signcolumn = "yes"
+opt.colorcolumn = "100"
 opt.showmode = true
 opt.showcmd = true
 opt.cmdheight = 0
