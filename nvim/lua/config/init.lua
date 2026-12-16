@@ -10,5 +10,3 @@ vim.g.mapleader = " "
 require("utils")
 -- load all .lua in current dir
 require("utils.helpers").require_all()
--- plugins via vim.pack
-require("pack")

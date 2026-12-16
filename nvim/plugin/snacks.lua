@@ -35,7 +35,7 @@ require("snacks").setup({
 	-- 		only_current = true,
 	-- 	},
 	-- },
-	statuscolumn = { enable = true },
+	-- statuscolumn = { enable = true },
 	explorer = { enabled = true },
 
 	dashboard = {
